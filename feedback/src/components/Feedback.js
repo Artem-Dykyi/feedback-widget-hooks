@@ -1,7 +1,7 @@
-import { Component } from "react";
 import { Title } from "./Title";
 import { Btns } from "./Btns";
 import { Statistics } from "./Statistics";
+import { useState } from "react";
 // import styled from "styled-components";
 
 
@@ -10,27 +10,54 @@ import { Statistics } from "./Statistics";
   
 // `
 
-export class Feedback extends Component {
-  state = {
+
+export function Feedback(){
+  const [feedback, setFeedback] = useState({
     good: 0,
     neutral: 0,
     bad: 0,
-  };
+  })
 
-  addNum = (type) => {
-    this.setState((prevState) => {
-      return {
-        [type]: prevState[type] + 1,
-      };
-    });
-  };
+  // const [good, setGOod] = useState(0)
+  // const [neutral, setNeutral] = useState(0)
+  // const [bad, setBad] = useState(0)
 
-  render() {
-    const { good, neutral, bad } = this.state;
+  
+  
+
+const addNum = (type)=>{
+  setFeedback((prev)=>({
+    ...prev,[type]:prev[type]+1
+
+  }))
+}
+
+ const { good, neutral, bad } = feedback
+
+
+// const {good, neutral, bad } = feedback
+// export class Feedback extends Component {
+//   state = {
+//     good: 0,
+//     neutral: 0,
+//     bad: 0,
+//   };
+
+
+//   addNum = (type) => {
+//     this.setState((prevState) => {
+//       return {
+//         [type]: prevState[type] + 1,
+//       };
+//     });
+//   };
+
+//   render() {
+//     const { good, neutral, bad } = this.state;
     return (
       <div>
         <Title />
-        <Btns onLeave={this.addNum} />
+        <Btns onLeave={addNum} />
         <Statistics 
         good={good}
         neutral={neutral}
@@ -38,5 +65,5 @@ export class Feedback extends Component {
         
       </div>
     );
-  }
+  
 }

@@ -4,7 +4,7 @@ const TitleH = styled.h1`
 `
 
 
-export const Title = () =>{
+export function Title (){
      return(
         <TitleH>Please leave feedback</TitleH>
      )

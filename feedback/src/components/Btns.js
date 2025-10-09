@@ -26,7 +26,7 @@ const Btn = styled.button`
 `
 
 
-export const Btns = ({onLeave}) =>{
+export function Btns ({onLeave}){
    
 
     return (

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 import './App.css';
-import { Feedback } from './components/Feedback';
+import  {Feedback}  from './components/Feedback';
 
 const BoxS = styled.div`
   background-color: rgb(255, 153, 122);

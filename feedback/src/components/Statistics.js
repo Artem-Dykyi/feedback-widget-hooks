@@ -17,7 +17,7 @@ const Title = styled.h2`
 `
 
 
-export const Statistics = ({good, neutral, bad})=>{
+export function Statistics ({good, neutral, bad}){
     return(
          < BoxS>
             <Title>Statistics</Title>
